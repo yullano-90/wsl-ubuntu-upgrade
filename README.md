@@ -189,14 +189,42 @@ No `conda info`, fora de qualquer ambiente aparece `active environment : None` e
 
 ![Saída do conda info com o base ativo](assets/13-conda-info.png)
 
-Criar um ambiente separado e entrar nele:
+## Anaconda: criar e trocar de ambiente
+
+Em vez de instalar tudo no `base`, crie um ambiente para cada projeto:
 
 ```bash
 conda create -n meu-ambiente python=3.13
+```
+
+O `conda create` só cria o ambiente, não entra nele. Ao final ele mostra como ativar e desativar:
+
+![Criando o ambiente com conda create](assets/14-conda-criar-ambiente.png)
+
+Para entrar no ambiente novo:
+
+```bash
 conda activate meu-ambiente
 ```
 
-Não precisa desativar o `base` antes: o `conda activate` troca direto de ambiente. Para voltar, use `conda deactivate` ou `conda activate base`.
+Não precisa desativar o `base` antes: o `conda activate` troca direto de ambiente, e o nome entre parênteses no prompt muda. Para voltar:
+
+```bash
+conda deactivate          # volta para o base
+conda activate base       # também volta para o base
+```
+
+O `conda env list` mostra qual ambiente está ativo: é o que tem o asterisco. Veja o asterisco mudando de lugar a cada troca:
+
+```bash
+conda env list
+conda activate meu-ambiente
+conda env list
+conda deactivate
+conda env list
+```
+
+![Asterisco do conda env list acompanhando o ambiente ativo](assets/15-conda-trocar-ambiente.png)
 
 ## Suporte das versões (referência)
 
