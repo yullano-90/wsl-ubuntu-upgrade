@@ -2,16 +2,6 @@
 
 Roteiro testado no upgrade 18.04 -> 20.04. O mesmo procedimento vale para cada salto de LTS.
 
-## O que é o WSL
-
-O WSL (Windows Subsystem for Linux) é um recurso do Windows que roda uma distribuição Linux, como o Ubuntu, dentro do próprio Windows. Você abre um terminal Linux de verdade sem sair do Windows e sem instalar um segundo sistema.
-
-Existem duas versões. O WSL 2 usa um kernel Linux real e é o indicado para Docker e para ferramentas de dados. Para ver qual versão cada distro usa, no PowerShell:
-
-```powershell
-wsl --list --verbose
-```
-
 ## Caminho das LTS
 
 Não dá para pular versões. Sobe um degrau de cada vez:
