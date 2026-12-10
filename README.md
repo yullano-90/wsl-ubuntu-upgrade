@@ -2,47 +2,73 @@
 
 Roteiro testado no upgrade 18.04 -> 20.04. O mesmo procedimento vale para cada salto de LTS.
 
+## O que é o WSL
+
+O WSL (Windows Subsystem for Linux) é um recurso do Windows que roda uma distribuição Linux, como o Ubuntu, dentro do próprio Windows. Você abre um terminal Linux de verdade sem sair do Windows e sem instalar um segundo sistema.
+
+Existem duas versões. O WSL 2 usa um kernel Linux real e é o indicado para Docker e para ferramentas de dados. Para ver qual versão cada distro usa, no PowerShell:
+
+```powershell
+wsl --list --verbose
+```
+
 ## Caminho das LTS
 
 Não dá para pular versões. Sobe um degrau de cada vez:
 
-    18.04 -> 20.04 -> 22.04 -> 24.04 -> 26.04
+```
+18.04 -> 20.04 -> 22.04 -> 24.04 -> 26.04
+```
 
 Alternativa mais limpa quando o WSL está vazio: instalar um Ubuntu novo em paralelo (PowerShell):
 
-    wsl --install -d Ubuntu-24.04
+```powershell
+wsl --install -d Ubuntu-24.04
+```
 
 ## Antes de começar
 
 1. Faça backup do que for importante (no PowerShell do Windows):
 
-       wsl --export Ubuntu-18.04 C:\backup\ubuntu-backup.tar
+   ```powershell
+   wsl --export Ubuntu-18.04 C:\backup\ubuntu-backup.tar
+   ```
 
    Troque o nome pelo da sua distro (`wsl --list --verbose`).
 
 2. Confira a versão atual (dentro do Ubuntu):
 
-       cat /etc/os-release
+   ```bash
+   cat /etc/os-release
+   ```
 
    ![Versão atual: Ubuntu 18.04.6 (Bionic Beaver)](assets/01-versao-atual.png)
 
 3. Confira se a distro está em WSL2 (PowerShell):
 
-       wsl --list --verbose
+   ```powershell
+   wsl --list --verbose
+   ```
 
 4. Libere o upgrade para versões LTS. O arquivo vem com `Prompt=never` por padrão no WSL.
 
-       sudo nano /etc/update-manager/release-upgrades
+   ```bash
+   sudo nano /etc/update-manager/release-upgrades
+   ```
 
    Troque `Prompt=never` por `Prompt=lts`. Salve com Ctrl+O, Enter, e saia com Ctrl+X.
 
    Atalho sem editor:
 
-       sudo sed -i 's/Prompt=never/Prompt=lts/' /etc/update-manager/release-upgrades
+   ```bash
+   sudo sed -i 's/Prompt=never/Prompt=lts/' /etc/update-manager/release-upgrades
+   ```
 
    Para conferir como o arquivo deve ficar:
 
-       cat /etc/update-manager/release-upgrades
+   ```bash
+   cat /etc/update-manager/release-upgrades
+   ```
 
    ![Arquivo release-upgrades com Prompt=lts](assets/04-release-upgrades-lts.png)
 
@@ -50,10 +76,12 @@ Alternativa mais limpa quando o WSL está vazio: instalar um Ubuntu novo em para
 
 ## Sequência de comandos (repetir a cada salto)
 
-    sudo apt update
-    sudo apt full-upgrade
-    sudo apt autoremove
-    sudo do-release-upgrade
+```bash
+sudo apt update
+sudo apt full-upgrade
+sudo apt autoremove
+sudo do-release-upgrade
+```
 
 Saída esperada do `apt update` antes do upgrade:
 
@@ -100,11 +128,15 @@ Dicas durante o upgrade:
 
 1. No PowerShell do Windows:
 
-       wsl --shutdown
+   ```powershell
+   wsl --shutdown
+   ```
 
 2. Abra o Ubuntu de novo e confira:
 
-       cat /etc/os-release
+   ```bash
+   cat /etc/os-release
+   ```
 
    ![Versão depois do upgrade: Ubuntu 20.04.6 (Focal Fossa)](assets/11-versao-20-04.png)
 
@@ -126,19 +158,55 @@ Dicas durante o upgrade:
 
 ## Verificações úteis
 
-    python3 --version        # Python do sistema
-    docker ps -a             # containers continuam listados?
-    docker volume ls         # volumes continuam lá?
+```bash
+python3 --version        # Python do sistema
+docker ps -a             # containers continuam listados?
+docker volume ls         # volumes continuam lá?
+```
 
 O Anaconda fica na pasta home e normalmente sobrevive ao upgrade. Os containers Docker não dependem da versão do Ubuntu.
 
 Para conferir o Anaconda depois do upgrade:
 
-    python -V
-    conda --version
-    conda env list
+```bash
+python -V
+conda --version
+conda env list
+```
 
 ![Anaconda funcionando: Python 3.13.5 e conda 25.5.1](assets/12-conda-ok.png)
+
+## Anaconda: ativar, desativar e ver o status
+
+Se você respondeu `yes` ao `conda init` na instalação, toda guia nova do Ubuntu já abre com `(base)` no começo do prompt.
+
+Sair do ambiente e voltar para o base:
+
+```bash
+conda deactivate
+conda activate base
+```
+
+Para saber se está dentro ou fora de um ambiente, sem depender do `(base)` no prompt:
+
+```bash
+conda info                 # veja "active environment" e "shell level"
+conda env list             # o ambiente ativo aparece com asterisco
+echo $CONDA_DEFAULT_ENV    # nome do ambiente ativo (vazio se não houver)
+```
+
+No `conda info`, fora de qualquer ambiente aparece `active environment : None` e `shell level : 0`. Dentro do base aparece `base` e `1`.
+
+![Saída do conda info com o base ativo](assets/13-conda-info.png)
+
+Criar um ambiente separado e entrar nele:
+
+```bash
+conda create -n meu-ambiente python=3.13
+conda activate meu-ambiente
+```
+
+Não precisa desativar o `base` antes: o `conda activate` troca direto de ambiente. Para voltar, use `conda deactivate` ou `conda activate base`.
 
 ## Suporte das versões (referência)
 
