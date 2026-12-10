@@ -130,7 +130,25 @@ Dicas durante o upgrade:
 
    ![Versão depois do upgrade: Ubuntu 20.04.6 (Focal Fossa)](assets/11-versao-20-04.png)
 
-3. Se for subir mais um degrau, repita a sequência de comandos acima.
+> Se for subir mais um degrau, repita a sequência de comandos acima.
+
+> Abaixo estão listadas as versões seguintes, até a 26.04. O projeto não para no 20.04: a cada degrau, repita a sequência e confira o resultado com `cat /etc/os-release`.
+
+### Próximos degraus (até a 26.04)
+
+As telas abaixo são ilustrativas: mostram como o `cat /etc/os-release` deve aparecer depois de cada upgrade. Só a tela do 20.04 acima veio do upgrade feito de verdade. Os números de ponto (por exemplo 22.04.5) mudam com as atualizações do Ubuntu.
+
+**22.04 LTS, Jammy Jellyfish**
+
+![Ilustração: Ubuntu 22.04 LTS (Jammy Jellyfish)](assets/16-versao-22-04.png)
+
+**24.04 LTS, Noble Numbat**
+
+![Ilustração: Ubuntu 24.04 LTS (Noble Numbat)](assets/17-versao-24-04.png)
+
+**26.04 LTS, Resolute Raccoon**
+
+![Ilustração: Ubuntu 26.04 LTS (Resolute Raccoon)](assets/18-versao-26-04.png)
 
 ## Problemas comuns
 
