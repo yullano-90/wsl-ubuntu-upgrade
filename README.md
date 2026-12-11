@@ -2,6 +2,14 @@
 
 Roteiro testado no upgrade 18.04 -> 20.04. O mesmo procedimento vale para cada salto de LTS.
 
+> **Para quem é este guia:** esta documentação é para quem quer **fazer o upgrade** do Ubuntu que já está instalado no WSL.
+>
+> Se você quer **instalar do zero**, direto, uma versão nova (ou a mais recente), use a documentação oficial da Microsoft: [Como instalar o Linux no Windows com o WSL](https://learn.microsoft.com/en-us/windows/wsl/install).
+>
+> Para ver a versão do próprio WSL (PowerShell): `wsl --version`. Para ver se cada distro roda em WSL 1 ou 2 (coluna `VERSION`): `wsl --list --verbose`.
+>
+> Se preferir vídeo, a Jakeliny Gracielly mostra o WSL e como deixar o terminal produtivo em [Estilizando o nosso terminal para produtividade](https://www.youtube.com/watch?v=gn7PHkYLDZU) (Rocketseat, Root 16). O vídeo é antigo e alguns passos podem ter mudado, então confira na documentação da Microsoft.
+
 ## Caminho das LTS
 
 Não dá para pular versões. Sobe um degrau de cada vez:
